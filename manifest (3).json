@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "erikalejandro2702-gif.github",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "erikalejandro2702-gif.github",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "id": ".animales",
+  "description": "Juego de adivinanzas"
+}
