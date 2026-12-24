@@ -1,3 +1,4 @@
+
 {
   "name": "Adivinanzas de animales",
   "short_name": "Adivinanzas",
@@ -8,5 +9,12 @@
   "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
-  "id": "/Adivinanzas-animales/"
+  "id": "/Adivinanzas-animales/",
+  "icons": [
+    {
+      "src": "/Adivinanzas-animales/animal-aislado-espacio-texto_1194-638915.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
 }
