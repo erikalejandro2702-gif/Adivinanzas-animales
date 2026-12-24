@@ -12,12 +12,12 @@
   "id": "/Adivinanzas-animales/",
   "icons": [
     {
-      "src": "animal-aislado-espacio-texto_1194-638915.jpg",
+      "src": "./animal-aislado-espacio-texto_1194-638915.jpg",
       "sizes": "512x512",
       "type": "image/jpeg"
     },
     {
-      "src": "icono-192x192.png",
+      "src": "./icono-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     }
