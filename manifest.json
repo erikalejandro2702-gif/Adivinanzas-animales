@@ -1,13 +1,12 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
+  "name": "Adivinanzas de animales",
+  "short_name": "Adivinanzas",
+  "description": "Juego de adivinanzas",
+  "start_url": "/Adivinanzas-animales/",
+  "scope": "/Adivinanzas-animales/",
   "display": "standalone",
-  "name": "erikalejandro2702-gif.github",
   "orientation": "any",
-  "scope": "/",
-  "short_name": "erikalejandro2702-gif.github",
-  "start_url": "/",
+  "background_color": "#ffffff",
   "theme_color": "#ffffff",
-  "id": ".animales",
-  "description": "Juego de adivinanzas"
+  "id": "/Adivinanzas-animales/"
 }
