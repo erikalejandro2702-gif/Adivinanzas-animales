@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adivinanzas de Animales</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 1rem; background: #111; color: #f4f4f4; }
+    .card { background: #1d1d1d; border-radius: 12px; padding: 1.25rem; }
+    input { width: 100%; box-sizing: border-box; padding: 0.75rem; margin: 0.75rem 0; border-radius: 8px; border: 1px solid #444; font-size: 1rem; }
+    button { padding: 0.7rem 1rem; border-radius: 8px; border: 0; font-size: 1rem; cursor: pointer; margin-right: 0.5rem; }
+    .ok { color: #22c55e; font-weight: 700; }
+    .bad { color: #ef4444; font-weight: 700; }
+    .meta { opacity: 0.8; font-size: 0.9rem; margin-top: 0.75rem; }
+  </style>
+  <link rel="manifest" href="./manifest.json" />
+</head>
+<body>
+  <div class="card">
+    <h1>Adivinanzas de Animales</h1>
+    <p id="ronda"></p>
+    <p id="pista"></p>
+    <input id="respuesta" type="text" placeholder="Escribe tu respuesta..." autocomplete="off" />
+    <button id="btn-responder">Responder</button>
+    <button id="btn-reiniciar">Reiniciar</button>
+    <p id="resultado"></p>
+    <p class="meta" id="marcador"></p>
+  </div>
+  <script>
+    const RONDAS = [
+      { pista: "Cargo mi casa a cuestas, avanzo despacio y dejo un rastro plateado al pasar.", validas: ["caracol", "el caracol"] },
+      { pista: "Tengo ocho brazos, no tengo huesos y si me asusto suelto tinta para escapar.", validas: ["pulpo", "el pulpo"] },
+      { pista: "Vuelo de noche, duermo colgado boca abajo y me guío con el eco.", validas: ["murcielago", "el murcielago"] },
+      { pista: "Tengo manchas naranjas y negras, rujo en la selva y soy un felino gigante.", validas: ["tigre", "el tigre"] },
+      { pista: "Llevo esmoquin blanco y negro, no vuelo pero nado como bala en el hielo.", validas: ["pinguino", "el pinguino"] },
+      { pista: "Canto al amanecer, tengo cresta roja y despierto a todo el corral.", validas: ["gallo", "el gallo"] }
+    ];
+    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+    function vibrar(patron) { try { if (navigator.vibrate) navigator.vibrate(patron); } catch (_) {} }
+    let orden = [], idx = 0, aciertos = 0, terminado = false;
+    const elRonda = document.getElementById("ronda"), elPista = document.getElementById("pista"), elInput = document.getElementById("respuesta"), elRes = document.getElementById("resultado"), elMarc = document.getElementById("marcador");
+    function barajar() { orden = [...RONDAS].sort(() => Math.random() - 0.5); idx = 0; aciertos = 0; terminado = false; elRes.textContent = ""; elInput.value = ""; render(); }
+    function render() {
+      const mejor = localStorage.getItem("mejor_animales") || 0;
+      if (idx >= orden.length) {
+        terminado = true;
+        if (aciertos > Number(mejor)) localStorage.setItem("mejor_animales", String(aciertos));
+        elRonda.textContent = "Juego terminado";
+        elPista.textContent = `Marcador final: ${aciertos}/${orden.length}`;
+        elMarc.textContent = `Mejor racha guardada en este dispositivo: ${Math.max(aciertos, Number(mejor))}`;
+        return;
+      }
+      elRonda.textContent = `Ronda ${idx + 1} de ${orden.length}`;
+      elPista.textContent = orden[idx].pista;
+      elMarc.textContent = `Aciertos: ${aciertos} | Mejor: ${mejor}`;
+    }
+    function comprobar() {
+      if (terminado) return;
+      const val = norm(elInput.value);
+      if (!val) return;
+      const item = orden[idx];
+      if (item.validas.includes(val)) { aciertos++; vibrar(120); elRes.innerHTML = `<span class="ok">CORRECTO</span>`; }
+      else { vibrar([180, 80, 180]); elRes.innerHTML = `<span class="bad">FALSO</span> — Respuesta: ${item.validas[0]}`; }
+      idx++; elInput.value = ""; render();
+    }
+    document.getElementById("btn-responder").addEventListener("click", comprobar);
+    elInput.addEventListener("keydown", (e) => { if (e.key === "Enter") comprobar(); });
+    document.getElementById("btn-reiniciar").addEventListener("click", barajar);
+    barajar();
+  </script>
+</body>
+</html>
