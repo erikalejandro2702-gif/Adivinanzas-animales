@@ -1,6 +1,5 @@
-
 {
-  "name":: "Adivinanzas de animales",
+  "name": "Adivinanzas de animales",
   "short_name": "Adivinanzas",
   "description": "Juego de adivinanzas",
   "start_url": "/Adivinanzas-animales/",
