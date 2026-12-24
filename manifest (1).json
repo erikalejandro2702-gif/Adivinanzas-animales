@@ -1,0 +1,9 @@
+{
+  "name": "Adivinanzas de Animales",
+  "short_name": "Animales",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#1d1d1d",
+  "id": ".animales"
+}
